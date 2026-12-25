@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage{url}
+\setlength{\emergencystretch}{3em}
+\addtolength{\oddsidemargin}{-1.2cm}
+\addtolength{\textwidth}{2.4cm}
+\title{AurUnsat: How Many Maintained AUR Packages Cannot Resolve
+Their Declared Dependencies?}
+\author{P095 AurUnsat}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Arch User Repository (AUR) has no admission check that a
+package's declared dependencies still exist. We measure, on a
+2026-12-25 snapshot, how many \emph{maintained} AUR packages declare
+a hard dependency (\texttt{Depends} or \texttt{MakeDepends}) that no
+package in the official Arch repositories (core/extra/multilib,
+x86\_64) or in the AUR itself can satisfy, using pacman relation
+semantics. The answer is small: \textbf{857 of 105,709 (0.81\%)}
+maintained packages with hard dependencies. The residual is diffuse
+rather than concentrated: it spans 513 maintainers (mean 1.67 strict
+packages each; the top 10 maintainers hold 19.0\%), with identifiable
+family clusters such as one missing dependency name
+(\texttt{r-seqinfo}, 61 packages). The rate falls with recency
+(0.62\% for packages modified in 2026), and orphans---excluded from
+the headline so abandonment cannot inflate it---sit at 2.05\%. A
+further 400 resolved packages (0.38\% of resolved) have a hard
+dependency whose exact name is provided only by strict AUR packages
+(maintained or orphan), with no non-strict alternative provider. We
+ship \texttt{aur-unsat}, a CLI sharing the census core and universe
+loader.
+\end{abstract}
+
+\section{Introduction}
+AUR packages are user-submitted build recipes. Official repositories
+roll forward---packages are renamed, dropped, or version-bumped---
+and AUR packages are deleted, with no mechanism that revalidates the
+declared dependencies of the packages left behind. Anecdote says
+thousands of AUR packages are broken; forum discussion explicitly
+lacks a conclusive test \cite{forum}. Per-package resolvers exist
+\cite{aurutils}, and PKGBUILD hygiene has been graded at scale
+\cite{reportcard}, but we found no published census of dependency
+\emph{satisfiability} for maintained packages. This paper provides
+that measurement, with an anti-inflation denominator: orphans are
+excluded from the headline, optional and check dependencies do not
+count, and malformed relations never make a package strict.
+
+\section{Method}
+\textbf{Snapshot.} AUR \texttt{packages-meta-ext-v1.json.gz}
+\cite{aurwiki} and official core/extra/multilib database archives,
+fetched 2026-12-25 (SHA-256, including the testing repositories used
+in one sensitivity, in \texttt{summary.json}): 131,453 AUR packages,
+15,841 official packages, 182,315 provider names.
+\textbf{Universe.} Every official and AUR package provides its own
+name at its version plus its \texttt{Provides} entries (only
+\texttt{name} and \texttt{name=version} are legal provides);
+official package groups (e.g.\ \texttt{base-devel}) are unversioned
+providers. Following pacman, an unversioned provide does not
+satisfy a versioned dependency. Versions compare by libalpm
+\texttt{vercmp} \cite{alpm}: epoch (only a leading digit run before
+\texttt{:}), then pkgver, then pkgrel only if both sides carry one;
+each field compares segment by segment, where a segment is a run of
+separator characters plus an alphabetic or numeric body, separator
+counts matter, a separator-led trailing segment sorts after no
+segment (\texttt{1.0 < 1.0.a}, \texttt{1.0 < 1.0\textasciitilde rc1}),
+and a bare trailing alphabetic segment sorts before it
+(\texttt{1.0a < 1.0}). An earlier version of this study (R1)
+implemented separator handling incorrectly and reported 878 strict
+packages; this revision reimplements libalpm \texttt{rpmvercmp},
+re-runs the census on the same frozen snapshot, and reports 857
+(version-involved strict 297 $\rightarrow$ 276; missing-only
+unchanged at 581). Trailing-comma relations are malformed, not
+silently stripped (indeterminate packages 20 $\rightarrow$ 49).
+\textbf{Definitions} (frozen in \texttt{SPEC\_FREEZE.md} after a
+pilot, before the census). \emph{Eligible}: maintainer non-null and
+at least one hard dependency. \emph{Strict}: at least one hard
+dependency unsatisfied---no provider of that name
+(\emph{missing}) or no provider satisfying the version relation
+(\emph{version}). Packages whose only problematic relations are
+malformed (e.g.\ empty \texttt{nextcloud>=} bounds from unexpanded
+variables, trailing commas) are \emph{indeterminate}, never strict.
+\textbf{Pilot.} A random sample of 3,000 maintained packages
+(seed 9502, recomputed by the analysis script from the snapshot)
+gave 24/2,727 = 0.88\% strict across many maintainers and all
+recency years (25/2,727 under the R1 vercmp); the pre-set gate
+(strict $\geq 8$, multiple maintainers, active positives) passed
+with no relaxation.
+\textbf{Audit.} 60 census cases (30 strict, 20 resolved, 10
+indeterminate; seed 9503) were read individually against the
+universe; 60/60 agreed with the classifier (single annotator,
+LLM-assisted; per-case notes shipped), and all 60 still agree with
+the revised census classes.
+
+\section{Results}
+Headline: \textbf{857/105,709 = 0.81\%} strict (census; no sampling
+interval---a maintainer-cluster bootstrap gives 0.71--0.93\% as a
+descriptive interval). Strict packages span 513 maintainers.
+49 eligible packages are indeterminate (73 malformed relations).
+
+Decomposition: 581 strict packages are missing-name only and 276
+involve a version relation; 699 are strict via \texttt{Depends},
+214 via \texttt{MakeDepends}, 56 via both; 1,071 unsatisfied
+relations in total. The residual is diffuse with family clusters
+(Figure~\ref{fig:top}): strict packages average 1.67 per
+maintainer, the top 10 maintainers hold 163/857 = 19.0\%, removing
+the largest (BioArchLinuxBot, 47) leaves 0.79\%, and the
+one-per-maintainer mean (0.82\%) is essentially the headline---the
+opposite of a few-maintainer story. The most frequent unsatisfied
+names (strict packages, de-duplicated per package) are
+\texttt{r-seqinfo} (61, mostly bot-maintained \texttt{r-*}
+packages), \texttt{granite-git} (24), \texttt{wxgtk3} and
+\texttt{libswitchboard-2.0.so} (18 each), and \texttt{eigen3} (12,
+renamed to \texttt{eigen}); together the top four names touch at
+most 121/857 = 14.1\% of strict packages. Exact-version pins
+against rolling libraries (folly, nginx modules, split-package
+siblings) make up much of the version-involved share.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.80\textwidth]{../figures/fig1_by_year.pdf}
+\caption{Strict rate by LastModified year (maintained packages),
+with headline and orphan-only rates. Counts above bars.}
+\label{fig:year}
+\end{figure}
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.80\textwidth]{../figures/fig2_top_deps.pdf}
+\caption{Most frequent unsatisfied dependency names, counted in
+strict packages (de-duplicated per package).}
+\label{fig:top}
+\end{figure}
+
+Recency (Figure~\ref{fig:year}): $\leq$2022 1.38\%, 2023 1.04\%,
+2024 0.83\%, 2025 0.64\%, 2026 0.62\%; modified 2025+ is
+431/69,571 = 0.62\%. Table~\ref{tab:sens} lists all pre-registered
+sensitivities. Exploratory transitive exposure: 400 resolved
+packages (0.38\% of resolved) have a hard dependency whose exact
+name is provided only by strict AUR packages (maintained or
+orphan), excluding names with any non-strict provider including
+via \texttt{Provides}.
+
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrr}
+\hline
+Sensitivity & k/n & \% \\
+\hline
+Headline (maintained, hard deps) & 857/105,709 & 0.81 \\
+Orphans included & 1,153/120,158 & 0.96 \\
+Orphans only & 296/14,449 & 2.05 \\
+Modified 2025+ & 431/69,571 & 0.62 \\
+Depends only & 699/96,225 & 0.73 \\
+MakeDepends only & 214/72,242 & 0.30 \\
+With CheckDepends (all maintained) & 869/105,753 & 0.82 \\
+Missing-only strict & 581/105,709 & 0.55 \\
+With testing repositories & 855/105,709 & 0.81 \\
+Excluding out-of-date flagged & 728/101,242 & 0.72 \\
+Leave largest maintainer out & 810/101,989 & 0.79 \\
+PackageBase level & 805/99,474 & 0.81 \\
+Excluding soname/ABI-only strict & 836/105,709 & 0.79 \\
+Vote-weighted & --- & 0.58 \\
+Popularity-weighted & --- & 0.28 \\
+One-per-maintainer mean & --- & 0.82 \\
+\hline
+\end{tabular}
+\caption{Pre-registered sensitivities (SPEC\_FREEZE.md).}
+\label{tab:sens}
+\end{table}
+
+\section{Discussion}
+The maintained AUR's declared dependency graph is, by this measure,
+in good shape: over 99\% of maintained packages with hard
+dependencies resolve against official+AUR, and recently modified
+packages resolve better than old ones. The residual 857 packages
+are spread across 513 maintainers---a long tail, not a handful of
+neglectful accounts---but identifiable mechanisms recur: deleted
+AUR dependencies, official renames without compatibility provides,
+exact pins against rolling libraries, and bot-maintained package
+families sharing one missing dependency. Providing a few names
+(\texttt{r-seqinfo}, \texttt{granite-git}, \texttt{wxgtk3},
+\texttt{eigen3}) would clear at most about a seventh of strict
+packages; the rest needs per-package fixes. The shipped CLI
+(\texttt{aur-unsat}, exit 1 iff strict) lets maintainers check a
+published AUR package against the same universe the census used.
+
+\section{Limitations}
+Declared-dependency resolvability against official+AUR only:
+unofficial repositories (one audit case resolves only on CachyOS),
+other architectures' official repos, and build or runtime failures
+for other reasons are out of scope, so 0.81\% is neither a build
+failure rate nor a user-impact rate. Metadata is a single-day
+snapshot; exact-pin strictness can be transient. There is a
+structural asymmetry between the two metadata sources: official
+database entries come from compiled packages, whose versioned
+soname provides (\texttt{libfoo.so=ver-arch}) makepkg expands at
+build time, whereas AUR metadata derives from uncompiled
+\texttt{.SRCINFO}, which does not run that expansion and flattens
+per-architecture \texttt{depends\_<arch>} entries into
+\texttt{Depends}. Soname-named unsatisfied dependencies
+(\texttt{libswitchboard-2.0.so} 18 packages, \texttt{libalpm.so}
+in the R1 top list) and architecture-specific dependencies may
+therefore appear strict against the x86\_64 universe even when a
+build would resolve them; the soname/ABI-exclusion sensitivity
+(0.79\%) bounds the first effect. AUR metadata also lacks an
+architecture field. Novelty search was targeted, not systematic.
+Audit is single-annotator.
+
+\begin{thebibliography}{9}
+\bibitem{aurwiki} ArchWiki, Aurweb RPC interface,
+\url{https://wiki.archlinux.org/title/Aurweb_RPC_interface},
+read 2026-12-25.
+\bibitem{alpm} ALPM package relation and version manuals,
+\url{https://man.archlinux.org/man/alpm-package-relation.7},
+read 2026-12-25.
+\bibitem{aurutils} aurutils, helper tools for the AUR,
+\url{https://github.com/aurutils/aurutils}, read 2026-12-25.
+\bibitem{reportcard} AUR Report Card (pkglint),
+\url{https://jamison.lahman.dev/pkglint/}, read 2026-12-25.
+\bibitem{forum} Arch Linux Forums, AUR packages should be removed
+automatically, \url{https://bbs.archlinux.org/viewtopic.php?pid=2101379},
+read 2026-12-25.
+\end{thebibliography}
+\end{document}

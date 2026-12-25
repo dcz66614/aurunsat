@@ -1,0 +1,333 @@
+{
+ "snapshot_date": "2026-12-25",
+ "sources": {
+  "aur-meta-ext.json.gz": {
+   "url": "https://aur.archlinux.org/packages-meta-ext-v1.json.gz",
+   "bytes": 15626559,
+   "sha256": "d0383e60c4b63538eb19459f6db4d6f1f484aec971b25a0ddeda849e2692de35"
+  },
+  "core.db.tar.gz": {
+   "url": "https://geo.mirror.pkgbuild.com/core/os/x86_64/core.db.tar.gz",
+   "bytes": 131446,
+   "sha256": "91045760f409b5f832b76326c4d25202632034a71e8ed41b417aed7ae6005982"
+  },
+  "extra.db.tar.gz": {
+   "url": "https://geo.mirror.pkgbuild.com/extra/os/x86_64/extra.db.tar.gz",
+   "bytes": 9161465,
+   "sha256": "16f7588c86197fe3ed36602ee16432ac16fe77971bb633771f9ec593cb47cf84"
+  },
+  "multilib.db.tar.gz": {
+   "url": "https://geo.mirror.pkgbuild.com/multilib/os/x86_64/multilib.db.tar.gz",
+   "bytes": 86434,
+   "sha256": "d769bff6efca3c944a1af5117538c5879adb5392f79077f130d66ef6bd4f158a"
+  },
+  "core-testing.db.tar.gz": {
+   "url": "https://geo.mirror.pkgbuild.com/core-testing/os/x86_64/core-testing.db.tar.gz",
+   "bytes": 8266,
+   "sha256": "8320140f9473886cfc21a22d1033b43696018d6c34dbe98b93dfb42f655134f2"
+  },
+  "extra-testing.db.tar.gz": {
+   "url": "https://geo.mirror.pkgbuild.com/extra-testing/os/x86_64/extra-testing.db.tar.gz",
+   "bytes": 213834,
+   "sha256": "aa80d8ff00a92cf5d652cdceaa96c1a593ea3e5ea501d85e3659bb9062d4c935"
+  },
+  "multilib-testing.db.tar.gz": {
+   "url": "https://geo.mirror.pkgbuild.com/multilib-testing/os/x86_64/multilib-testing.db.tar.gz",
+   "bytes": 699,
+   "sha256": "108497defdfabdcfc5705f72238e30dec75e8ffe0211733acbab850be63f6ecb"
+  }
+ },
+ "frame": {
+  "aur_packages": 131453,
+  "official_packages": 15841,
+  "provider_names": 182315,
+  "maintained": 116113,
+  "orphans": 15340,
+  "eligible": 105709,
+  "no_hard_deps_maintained": 10404,
+  "indeterminate_eligible": 49,
+  "malformed_relations_eligible": 73
+ },
+ "headline": {
+  "k": 857,
+  "n": 105709,
+  "pct": 0.8107,
+  "maintainer_cluster_bootstrap_ci95_pct": [
+   0.7108,
+   0.9275
+  ],
+  "strict_maintainers": 513,
+  "definition": "maintained AUR packages with >=1 hard dep (Depends/MakeDepends) unsatisfied by official+AUR universe / maintained with >=1 hard dep; census, no sampling CI"
+ },
+ "r1_before_vercmp_fix": {
+  "headline_k": 878,
+  "headline_n": 105709,
+  "headline_pct": 0.8306,
+  "missing_only": 581,
+  "version_involved": 297,
+  "note": "R1 vercmp dropped separator semantics and treated ~ as a Debian pre-release marker; R2 reimplements libalpm rpmvercmp and re-runs the census on the same frozen snapshot.",
+  "headline_k_delta": -21,
+  "version_involved_delta": -21
+ },
+ "decomposition": {
+  "missing_only": 581,
+  "version_involved": 276,
+  "depends_field_strict": 699,
+  "makedepends_field_strict": 214,
+  "both_fields_strict": 56,
+  "unsatisfied_relations_total": 1071,
+  "top_unsatisfied_dep_names_packages": [
+   [
+    "r-seqinfo",
+    61
+   ],
+   [
+    "granite-git",
+    24
+   ],
+   [
+    "wxgtk3",
+    18
+   ],
+   [
+    "libswitchboard-2.0.so",
+    18
+   ],
+   [
+    "zig",
+    13
+   ],
+   [
+    "vdr-api",
+    13
+   ],
+   [
+    "eigen3",
+    12
+   ],
+   [
+    "pahole",
+    10
+   ],
+   [
+    "llvm14-libs",
+    8
+   ],
+   [
+    "folly",
+    7
+   ],
+   [
+    "python",
+    7
+   ],
+   [
+    "python-pyside6",
+    6
+   ],
+   [
+    "embree3",
+    6
+   ],
+   [
+    "linux",
+    6
+   ],
+   [
+    "pep-engine",
+    6
+   ],
+   [
+    "qt6-quickcontrols2",
+    6
+   ],
+   [
+    "musl-x86_64",
+    6
+   ],
+   [
+    "rust",
+    6
+   ],
+   [
+    "clang",
+    5
+   ],
+   [
+    "gnome-themes-standard",
+    5
+   ]
+  ],
+  "top4_dep_names_packages_upper_share_pct": 14.119,
+  "top_strict_maintainers": [
+   [
+    "BioArchLinuxBot",
+    47
+   ],
+   [
+    "SolarAquarion",
+    27
+   ],
+   [
+    "Universebenzene",
+    18
+   ],
+   [
+    "pekkarr",
+    18
+   ],
+   [
+    "misternegative",
+    10
+   ],
+   [
+    "ptr1337",
+    10
+   ],
+   [
+    "CReimer",
+    9
+   ],
+   [
+    "vitaliikuzhdin",
+    8
+   ],
+   [
+    "alerque",
+    8
+   ],
+   [
+    "daskol",
+    8
+   ]
+  ],
+  "top10_maintainers_strict_k": 163,
+  "top10_maintainers_share_pct": 19.0198,
+  "strict_per_maintainer_mean": 1.6706,
+  "strict_out_of_date_flagged": 129,
+  "eligible_out_of_date_flagged": 4467,
+  "strict_median_votes": 0,
+  "eligible_median_votes": 0
+ },
+ "sensitivities": {
+  "orphans_included": {
+   "k": 1153,
+   "n": 120158,
+   "pct": 0.9596
+  },
+  "orphans_only": {
+   "k": 296,
+   "n": 14449,
+   "pct": 2.0486
+  },
+  "by_year": {
+   "<=2022": {
+    "k": 282,
+    "n": 20379,
+    "pct": 1.3838
+   },
+   "2023": {
+    "k": 65,
+    "n": 6270,
+    "pct": 1.0367
+   },
+   "2024": {
+    "k": 79,
+    "n": 9489,
+    "pct": 0.8325
+   },
+   "2025": {
+    "k": 86,
+    "n": 13506,
+    "pct": 0.6368
+   },
+   "2026": {
+    "k": 345,
+    "n": 56065,
+    "pct": 0.6154
+   }
+  },
+  "modified_2025_plus": {
+   "k": 431,
+   "n": 69571,
+   "pct": 0.6195
+  },
+  "depends_only": {
+   "k": 699,
+   "n": 96225,
+   "pct": 0.7264
+  },
+  "makedepends_only": {
+   "k": 214,
+   "n": 72242,
+   "pct": 0.2962
+  },
+  "with_checkdepends": {
+   "k": 869,
+   "n": 105753,
+   "pct": 0.8217
+  },
+  "missing_only_strict": {
+   "k": 581,
+   "n": 105709,
+   "pct": 0.5496
+  },
+  "with_testing_repos": {
+   "k": 855,
+   "n": 105709,
+   "pct": 0.8088
+  },
+  "excluding_out_of_date": {
+   "k": 728,
+   "n": 101242,
+   "pct": 0.7191
+  },
+  "vote_weighted_pct": 0.5785,
+  "popularity_weighted_pct": 0.2826,
+  "leave_largest_maintainer_out": {
+   "maintainer": "BioArchLinuxBot",
+   "strict_packages": 47,
+   "k": 810,
+   "n": 101989,
+   "pct": 0.7942
+  },
+  "one_per_maintainer_mean_pct": 0.8209,
+  "packagebase_level": {
+   "k": 805,
+   "n": 99474,
+   "pct": 0.8093
+  },
+  "excluding_soname_abi_only_strict": {
+   "k": 836,
+   "n": 105709,
+   "pct": 0.7909
+  },
+  "transitive_exposure_resolved_depending_on_strict": {
+   "k": 400,
+   "n_resolved": 104803,
+   "pct_of_resolved": 0.3817,
+   "definition": "resolved eligible packages with a hard dep whose exact name is provided only by strict AUR packages (maintained or orphan); names with any non-strict provider (incl. via Provides) excluded"
+  }
+ },
+ "pilot": {
+  "seed": 9502,
+  "sample_maintained": 3000,
+  "eligible": 2727,
+  "strict": 24,
+  "pct": 0.8801,
+  "gate": "strict>=8, multiple maintainers, active positives",
+  "gate_result": "PASS",
+  "note": "recomputed by scripts/analyze.py from the frozen snapshot with the R2 libalpm vercmp; R1 reported 25/2,727 with the pre-fix vercmp"
+ },
+ "audit": {
+  "seed": 9503,
+  "n": 60,
+  "agree": 60,
+  "annotator": "single, LLM-assisted",
+  "composition": {
+   "strict": 30,
+   "resolved": 20,
+   "indeterminate": 10
+  }
+ }
+}

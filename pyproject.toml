@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "aur-unsat"
+version = "0.1.0"
+description = "Audit whether maintained AUR packages' declared hard dependencies resolve against official+AUR"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+[project.scripts]
+aur-unsat = "aur_unsat.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,494 @@
+{
+ "seed": 9503,
+ "n": 60,
+ "agree": 60,
+ "annotator": "single, LLM-assisted",
+ "composition": {
+  "strict": 30,
+  "resolved": 20,
+  "indeterminate": 10
+ },
+ "cases": [
+  {
+   "name": "supysonic-git",
+   "class": "strict",
+   "maintainer": "bryn",
+   "year": 2023,
+   "agree": true,
+   "note": "python-pony absent from official+AUR provider names; other 8 deps resolve. Strict correct; a deleted/renamed AUR python lib is the plausible cause."
+  },
+  {
+   "name": "python-ytsaurus-yson",
+   "class": "strict",
+   "maintainer": "daskol",
+   "year": 2023,
+   "agree": true,
+   "note": "Both ytsaurus-client and llvm14-libs missing; llvm14-libs was dropped from official repos long ago. Strict correct, package also out-of-date flagged."
+  },
+  {
+   "name": "eac-reboot-entry",
+   "class": "strict",
+   "maintainer": "darkmagicsauce",
+   "year": 2026,
+   "agree": true,
+   "note": "Only an unversioned provide of cachyos-settings exists, so >=1.4.5 cannot be satisfied under pacman semantics. Strict correct for official+AUR universe; would resolve on CachyOS unofficial repo, disclosed non-claim."
+  },
+  {
+   "name": "ohsnapmod-otb",
+   "class": "strict",
+   "maintainer": "axml",
+   "year": 2024,
+   "agree": true,
+   "note": "fonttosfnt-git missing; no provider. Strict correct."
+  },
+  {
+   "name": "mopidy-beets",
+   "class": "strict",
+   "maintainer": "Freso",
+   "year": 2026,
+   "agree": true,
+   "note": "mopidy candidate 4.0.0a2-2 is an alpha prerelease sorting below 4.0.0, so >=4.0.0 fails. Strict correct and a good vercmp edge case."
+  },
+  {
+   "name": "python-sphinx-copybutton-doc",
+   "class": "strict",
+   "maintainer": "Universebenzene",
+   "year": 2022,
+   "agree": true,
+   "note": "Split doc package pins python-sphinx-copybutton=0.5.1 but sibling is at 0.5.2-5; exact-pin lag. Strict correct at snapshot."
+  },
+  {
+   "name": "python-robotframework-allure",
+   "class": "strict",
+   "maintainer": "merzlyakov",
+   "year": 2018,
+   "agree": true,
+   "note": "python-allure-commons pinned =2.5.3, available 2.16.2-1. Strict correct; untouched since 2018 despite having a maintainer."
+  },
+  {
+   "name": "mvfst",
+   "class": "strict",
+   "maintainer": "envolution",
+   "year": 2025,
+   "agree": true,
+   "note": "folly exact pin 2025.11.24.00 vs official 2026.11.23.00-1; Facebook stack exact-pin churn. Strict correct."
+  },
+  {
+   "name": "adpeas-git",
+   "class": "strict",
+   "maintainer": "killab33z",
+   "year": 2025,
+   "agree": true,
+   "note": "certipy missing from universe. Strict correct."
+  },
+  {
+   "name": "python-transformer-debugger",
+   "class": "strict",
+   "maintainer": "daskol",
+   "year": 2024,
+   "agree": true,
+   "note": "python-torch, python-boostedblob and python-uvicorn all missing (official names differ, e.g. python-pytorch). Strict correct."
+  },
+  {
+   "name": "python-autodiff",
+   "class": "strict",
+   "maintainer": "carlosal1015",
+   "year": 2026,
+   "agree": true,
+   "note": "eigen3 missing; official package is now named eigen with no eigen3 provide. Strict correct, classic rename breakage."
+  },
+  {
+   "name": "maui-shell-git",
+   "class": "strict",
+   "maintainer": "FabioLolix",
+   "year": 2024,
+   "agree": true,
+   "note": "kinit and qt6-quickcontrols2 missing (KF6/Qt6 renames). Strict correct."
+  },
+  {
+   "name": "nginx-mod-echo-git",
+   "class": "strict",
+   "maintainer": "funilrys",
+   "year": 2024,
+   "agree": true,
+   "note": "nginx module pinned nginx=1.24.0 vs official 1.30.9-1. Strict correct; module ABI pinning makes this structural."
+  },
+  {
+   "name": "plowshare-git",
+   "class": "strict",
+   "maintainer": "stepankapetrova",
+   "year": 2026,
+   "agree": true,
+   "note": "js185 missing; old SpiderMonkey package gone. Strict correct despite 26 votes and 2026 modification."
+  },
+  {
+   "name": "fizz",
+   "class": "strict",
+   "maintainer": "MrAnno",
+   "year": 2025,
+   "agree": true,
+   "note": "Same folly exact-pin failure as mvfst. Strict correct."
+  },
+  {
+   "name": "switchboard-plug-a11y-git",
+   "class": "strict",
+   "maintainer": "SolarAquarion",
+   "year": 2021,
+   "agree": true,
+   "note": "libswitchboard-2.0.so and granite-git both missing; elementary OS stack absent. Strict correct."
+  },
+  {
+   "name": "mimaflux",
+   "class": "strict",
+   "maintainer": "Ordoviz",
+   "year": 2024,
+   "agree": true,
+   "note": "gradle<9 vs official 9.9.3-1. Strict correct."
+  },
+  {
+   "name": "haskell-ghc-vis",
+   "class": "strict",
+   "maintainer": "mane.andrea",
+   "year": 2022,
+   "agree": true,
+   "note": "haskell-gtk3 missing. Strict correct."
+  },
+  {
+   "name": "r-tadar",
+   "class": "strict",
+   "maintainer": "pekkarr",
+   "year": 2026,
+   "agree": true,
+   "note": "r-seqinfo missing; this is the single largest missing dep name in the census (61 packages), mostly BioArchLinux r-* packages. Strict correct."
+  },
+  {
+   "name": "gsequencer",
+   "class": "strict",
+   "maintainer": "jkraehemann",
+   "year": 2024,
+   "agree": true,
+   "note": "libgdk-4.so missing as a provided soname name. Strict correct under declared-name semantics."
+  },
+  {
+   "name": "deepin-movie-git",
+   "class": "strict",
+   "maintainer": "justforlxz",
+   "year": 2022,
+   "agree": true,
+   "note": "qtmpris missing. Strict correct."
+  },
+  {
+   "name": "flite-cmu-us-rms",
+   "class": "strict",
+   "maintainer": "dodomorandi",
+   "year": 2020,
+   "agree": true,
+   "note": "flite=2.1 pin vs candidates 1.4 (provide) and 2.2-2. Strict correct."
+  },
+  {
+   "name": "cardano-wallet-bin",
+   "class": "strict",
+   "maintainer": "annikkitikkanen",
+   "year": 2026,
+   "agree": true,
+   "note": "cardano-node=1.33.0 pin vs 11.1.3 available. Strict correct; extreme version lag in a 2026-modified package."
+  },
+  {
+   "name": "drbd-dkms-git",
+   "class": "strict",
+   "maintainer": "rp9",
+   "year": 2018,
+   "agree": true,
+   "note": "drbd-utils>=9.3.1 has no provider at all. Strict correct."
+  },
+  {
+   "name": "fb303",
+   "class": "strict",
+   "maintainer": "envolution",
+   "year": 2025,
+   "agree": true,
+   "note": "folly and mvfst exact pins both behind official/AUR versions. Strict correct."
+  },
+  {
+   "name": "gftp-smb-git",
+   "class": "strict",
+   "maintainer": "sfs",
+   "year": 2026,
+   "agree": true,
+   "note": "libsmb2 missing. Strict correct."
+  },
+  {
+   "name": "python-requests-html",
+   "class": "strict",
+   "maintainer": "robertfoster",
+   "year": 2026,
+   "agree": true,
+   "note": "python-pyppeteer missing. Strict correct."
+  },
+  {
+   "name": "linux-stub-headers",
+   "class": "strict",
+   "maintainer": "emile",
+   "year": 2026,
+   "agree": true,
+   "note": "lbgcc missing among 27 deps; obscure name with no provider. Strict correct."
+  },
+  {
+   "name": "rodeo",
+   "class": "strict",
+   "maintainer": "chendaniely",
+   "year": 2017,
+   "agree": true,
+   "note": "jupyter missing as a package name (split into jupyter-* packages). Strict correct; untouched since 2017."
+  },
+  {
+   "name": "cardwire-git",
+   "class": "strict",
+   "maintainer": "luytan",
+   "year": 2026,
+   "agree": true,
+   "note": "rust-srclibxcb missing. Strict correct."
+  },
+  {
+   "name": "llvm-ocaml-git",
+   "class": "resolved",
+   "maintainer": "rjahanbakhshi",
+   "year": 2024,
+   "agree": true,
+   "note": "Resolved: 27 deps, exact llvm-git pin matches AUR llvm-git, rest official/AUR. Agree."
+  },
+  {
+   "name": "perl-mojo-pg",
+   "class": "resolved",
+   "maintainer": "CommodoreCrunch",
+   "year": 2026,
+   "agree": true,
+   "note": "Resolved: versioned perl deps satisfied by official and AUR perl packages. Agree."
+  },
+  {
+   "name": "lpub3d-appimage",
+   "class": "resolved",
+   "maintainer": "puk",
+   "year": 2025,
+   "agree": true,
+   "note": "Resolved: single dep fuse2 official. Agree."
+  },
+  {
+   "name": "card-mayor",
+   "class": "resolved",
+   "maintainer": "rhbvkleef",
+   "year": 2018,
+   "agree": true,
+   "note": "Resolved: love>=11.0 official. Agree."
+  },
+  {
+   "name": "forum-scout-qt",
+   "class": "resolved",
+   "maintainer": "musdus",
+   "year": 2026,
+   "agree": true,
+   "note": "Resolved: python-pyqt6 and python-requests official. Agree."
+  },
+  {
+   "name": "zigbee2mqtt-git",
+   "class": "resolved",
+   "maintainer": "AlD",
+   "year": 2026,
+   "agree": true,
+   "note": "Resolved: nodejs/typescript/npm/pnpm/python official. Agree."
+  },
+  {
+   "name": "salwyrr",
+   "class": "resolved",
+   "maintainer": "kitic",
+   "year": 2026,
+   "agree": true,
+   "note": "Resolved: java-environment virtual provided by jdk-openjdk. Agree; virtual provide handling correct."
+  },
+  {
+   "name": "lazystash",
+   "class": "resolved",
+   "maintainer": "lmartinez-dev",
+   "year": 2026,
+   "agree": true,
+   "note": "Resolved: go provided by gcc-go official. Agree."
+  },
+  {
+   "name": "vibestreamer-bin",
+   "class": "resolved",
+   "maintainer": "krmmyvz",
+   "year": 2026,
+   "agree": true,
+   "note": "Resolved: qt6-base/qt6-svg/mpv/zlib official. Agree."
+  },
+  {
+   "name": "natron-git",
+   "class": "resolved",
+   "maintainer": "tecnotercio",
+   "year": 2024,
+   "agree": true,
+   "note": "Resolved: all five deps are AUR -git packages that exist. Agree; AUR-on-AUR resolution counted, as frozen."
+  },
+  {
+   "name": "rkimer",
+   "class": "resolved",
+   "maintainer": "CodeLog",
+   "year": 2022,
+   "agree": true,
+   "note": "Resolved: jdk-openjdk and gradle official. Agree."
+  },
+  {
+   "name": "microfetch",
+   "class": "resolved",
+   "maintainer": "comradeps2",
+   "year": 2025,
+   "agree": true,
+   "note": "Resolved: python official. Agree."
+  },
+  {
+   "name": "plank-theme-nordic-snow-git",
+   "class": "resolved",
+   "maintainer": "McQueen",
+   "year": 2022,
+   "agree": true,
+   "note": "Resolved: plank and git official. Agree."
+  },
+  {
+   "name": "aimp-skin-sharp-gf-777",
+   "class": "resolved",
+   "maintainer": "badcast",
+   "year": 2026,
+   "agree": true,
+   "note": "Resolved: aimp from AUR, libarchive official. Agree."
+  },
+  {
+   "name": "journey-cloud",
+   "class": "resolved",
+   "maintainer": "HaoZeke",
+   "year": 2026,
+   "agree": true,
+   "note": "Resolved: eight official desktop libs. Agree."
+  },
+  {
+   "name": "unmined-gui",
+   "class": "resolved",
+   "maintainer": "lapsus",
+   "year": 2026,
+   "agree": true,
+   "note": "Resolved: fontconfig/libgcc/libstdc++/glibc/zstd official; soname-style names are real package names here. Agree."
+  },
+  {
+   "name": "python-ipaddress",
+   "class": "resolved",
+   "maintainer": "meanjollies",
+   "year": 2025,
+   "agree": true,
+   "note": "Resolved: python and python-setuptools official. Agree."
+  },
+  {
+   "name": "ktlsp",
+   "class": "resolved",
+   "maintainer": "winlogon",
+   "year": 2026,
+   "agree": true,
+   "note": "Resolved: java-runtime=21 and java-environment=21 both provided versioned by jdk21-openjdk. Agree; versioned virtual provide correct."
+  },
+  {
+   "name": "perl-markdown-pod",
+   "class": "resolved",
+   "maintainer": "dringsim",
+   "year": 2025,
+   "agree": true,
+   "note": "Resolved: perl core provides (perl-getopt-long, perl-constant via perl) plus AUR perl modules. Agree."
+  },
+  {
+   "name": "highlight-stderr",
+   "class": "resolved",
+   "maintainer": "baodrate",
+   "year": 2023,
+   "agree": true,
+   "note": "Resolved: cargo provided by rust official. Agree."
+  },
+  {
+   "name": "nextcloud-app-calendar_resource_management",
+   "class": "indeterminate",
+   "maintainer": "sergej",
+   "year": 2026,
+   "agree": true,
+   "note": "Indeterminate: calendar_resource_management declares nextcloud>= and nextcloud< with empty versions (unexpanded SRCINFO variables). Correctly not strict."
+  },
+  {
+   "name": "nginx-mod-slowfs-cache",
+   "class": "indeterminate",
+   "maintainer": "Martchus",
+   "year": 2025,
+   "agree": true,
+   "note": "Indeterminate: nginx= with empty version (module built against a variable nginx version). Correctly not strict."
+  },
+  {
+   "name": "nextcloud-app-maps",
+   "class": "indeterminate",
+   "maintainer": "sergej",
+   "year": 2026,
+   "agree": true,
+   "note": "Indeterminate: maps app has the same empty nextcloud bounds; other deps resolve. Correctly not strict."
+  },
+  {
+   "name": "nextcloud-app-music",
+   "class": "indeterminate",
+   "maintainer": "kauron",
+   "year": 2026,
+   "agree": true,
+   "note": "Indeterminate: music app empty nextcloud bounds, maintainer kauron. Correctly not strict."
+  },
+  {
+   "name": "readeef-client-git",
+   "class": "indeterminate",
+   "maintainer": "urandom",
+   "year": 2017,
+   "agree": true,
+   "note": "Indeterminate: 'git npm findutils' is one space-joined string, unparseable as a single relation. Correctly not strict."
+  },
+  {
+   "name": "nextcloud-app-cospend",
+   "class": "indeterminate",
+   "maintainer": "kauron",
+   "year": 2026,
+   "agree": true,
+   "note": "Indeterminate: cospend empty nextcloud bounds among 7 deps. Correctly not strict."
+  },
+  {
+   "name": "nextcloud-app-polls",
+   "class": "indeterminate",
+   "maintainer": "kauron",
+   "year": 2026,
+   "agree": true,
+   "note": "Indeterminate: polls empty nextcloud bounds, 1 vote. Correctly not strict."
+  },
+  {
+   "name": "dab-scanner",
+   "class": "indeterminate",
+   "maintainer": "rern",
+   "year": 2023,
+   "agree": true,
+   "note": "Indeterminate: gcc>= and gcc-libs>= empty versions. Correctly not strict."
+  },
+  {
+   "name": "nginx-mod-upload-progress",
+   "class": "indeterminate",
+   "maintainer": "Martchus",
+   "year": 2025,
+   "agree": true,
+   "note": "Indeterminate: upload-progress module also nginx= empty. Correctly not strict."
+  },
+  {
+   "name": "nextcloud-app-phonetrack",
+   "class": "indeterminate",
+   "maintainer": "kauron",
+   "year": 2026,
+   "agree": true,
+   "note": "Indeterminate: phonetrack empty nextcloud bounds. Correctly not strict."
+  }
+ ],
+ "r2_recheck": "All 60 cases re-checked against R2 census classes (libalpm vercmp, trailing-comma malformed); classes unchanged, 60/60 still agree."
+}
